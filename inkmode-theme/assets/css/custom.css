@@ -1,0 +1,588 @@
+/**
+ * INKMODE Custom CSS
+ * Additional styles for theme customization
+ * 
+ * @package INKMODE
+ */
+
+/* ==========================================================================
+   MOBILE MENU OVERLAY
+   ========================================================================== */
+.inkmode-mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+    background-color: var(--inkmode-black);
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inkmode-mobile-menu-overlay.active {
+    transform: translateX(0);
+}
+
+.inkmode-mobile-menu-inner {
+    text-align: center;
+    padding: 2rem;
+}
+
+.inkmode-mobile-menu-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.inkmode-mobile-menu-nav li {
+    margin-bottom: 1.5rem;
+}
+
+.inkmode-mobile-menu-nav a {
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--inkmode-text-light);
+    transition: color 0.3s ease;
+}
+
+.inkmode-mobile-menu-nav a:hover {
+    color: var(--inkmode-orange);
+}
+
+/* Menu Toggle Animation */
+.inkmode-menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.inkmode-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.inkmode-menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Body overflow when menu open */
+body.menu-open {
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   NOTIFICATION TOAST
+   ========================================================================== */
+.inkmode-notification {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background-color: var(--inkmode-black);
+    color: var(--inkmode-text-light);
+    padding: 1rem 2rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    z-index: 10001;
+    opacity: 0;
+    transition: all 0.3s ease;
+    border-left: 3px solid var(--inkmode-orange);
+}
+
+.inkmode-notification.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 991px) {
+    .inkmode-notification {
+        bottom: 90px;
+    }
+}
+
+/* ==========================================================================
+   QUANTITY BUTTONS
+   ========================================================================== */
+.woocommerce div.quantity {
+    display: flex;
+    align-items: center;
+}
+
+.inkmode-qty-btn {
+    width: 40px;
+    height: 40px;
+    background-color: var(--inkmode-light-gray);
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.inkmode-qty-btn:hover {
+    background-color: var(--inkmode-black);
+    color: var(--inkmode-text-light);
+}
+
+.inkmode-qty-minus {
+    border-right: none;
+}
+
+.inkmode-qty-plus {
+    border-left: none;
+}
+
+/* ==========================================================================
+   VARIATION SWATCHES
+   ========================================================================== */
+.inkmode-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.inkmode-swatch {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 1rem;
+    background-color: var(--inkmode-white);
+    border: 2px solid var(--inkmode-light-gray);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.inkmode-swatch:hover,
+.inkmode-swatch.active {
+    border-color: var(--inkmode-black);
+    background-color: var(--inkmode-black);
+    color: var(--inkmode-text-light);
+}
+
+/* ==========================================================================
+   STAR RATING INPUT
+   ========================================================================== */
+.inkmode-star-rating {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.inkmode-star {
+    font-size: 1.5rem;
+    color: var(--inkmode-orange);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.inkmode-star:hover {
+    transform: scale(1.1);
+}
+
+/* ==========================================================================
+   TAX TEXT
+   ========================================================================== */
+.inkmode-tax-text {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--inkmode-text-muted);
+    margin-top: 0.25rem;
+}
+
+/* ==========================================================================
+   SIZE CHART LINK
+   ========================================================================== */
+.inkmode-size-chart-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--inkmode-text-muted);
+    margin-bottom: 1rem;
+    transition: color 0.2s ease;
+}
+
+.inkmode-size-chart-trigger:hover {
+    color: var(--inkmode-orange);
+}
+
+/* ==========================================================================
+   LOADING STATES
+   ========================================================================== */
+.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid var(--inkmode-orange);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==========================================================================
+   FOOTER NEWSLETTER
+   ========================================================================== */
+.inkmode-footer-newsletter {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.inkmode-footer-newsletter input {
+    padding: 0.875rem 1rem;
+    font-family: var(--inkmode-font-primary);
+    font-size: 0.875rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: transparent;
+    color: var(--inkmode-text-light);
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.inkmode-footer-newsletter input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.inkmode-footer-newsletter input:focus {
+    border-color: var(--inkmode-orange);
+}
+
+/* ==========================================================================
+   WOOCOMMERCE FORM ENHANCEMENTS
+   ========================================================================== */
+.woocommerce-form-row,
+.woocommerce form .form-row {
+    margin-bottom: 1.5rem;
+}
+
+.woocommerce-form-row label,
+.woocommerce form .form-row label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.woocommerce-form-row .required,
+.woocommerce form .form-row .required {
+    color: var(--inkmode-orange);
+}
+
+/* ==========================================================================
+   CHECKOUT ENHANCEMENTS
+   ========================================================================== */
+.woocommerce-checkout .woocommerce-billing-fields h3,
+.woocommerce-checkout .woocommerce-shipping-fields h3,
+.woocommerce-checkout .woocommerce-additional-fields h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--inkmode-light-gray);
+    margin-bottom: 1.5rem;
+}
+
+.woocommerce-checkout #order_review_heading {
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+}
+
+/* Payment method styling */
+.woocommerce-checkout #payment .payment_methods li {
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    background-color: var(--inkmode-light-gray);
+}
+
+.woocommerce-checkout #payment .payment_methods li label {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Place order button */
+.woocommerce-checkout #place_order {
+    width: 100%;
+    padding: 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+}
+
+/* ==========================================================================
+   CART PAGE ENHANCEMENTS
+   ========================================================================== */
+.woocommerce-cart .cart_totals {
+    background-color: var(--inkmode-off-white);
+    padding: 2rem;
+}
+
+.woocommerce-cart .cart_totals h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+}
+
+.woocommerce-cart .cart_totals .wc-proceed-to-checkout {
+    padding-top: 1.5rem;
+}
+
+.woocommerce-cart .cart_totals .checkout-button {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+/* Remove item button */
+.woocommerce-cart .product-remove a {
+    color: var(--inkmode-text-muted) !important;
+    font-size: 1.5rem;
+    transition: color 0.2s ease;
+}
+
+.woocommerce-cart .product-remove a:hover {
+    color: #e74c3c !important;
+}
+
+/* ==========================================================================
+   MY ACCOUNT PAGE
+   ========================================================================== */
+.woocommerce-MyAccount-navigation {
+    background-color: var(--inkmode-off-white);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+    .woocommerce-MyAccount-navigation {
+        float: left;
+        width: 25%;
+        margin-right: 5%;
+        margin-bottom: 0;
+    }
+    
+    .woocommerce-MyAccount-content {
+        float: left;
+        width: 70%;
+    }
+}
+
+.woocommerce-MyAccount-navigation ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.woocommerce-MyAccount-navigation ul li {
+    margin-bottom: 0.5rem;
+}
+
+.woocommerce-MyAccount-navigation ul li a {
+    display: block;
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--inkmode-text-muted);
+    transition: all 0.2s ease;
+}
+
+.woocommerce-MyAccount-navigation ul li a:hover,
+.woocommerce-MyAccount-navigation ul li.is-active a {
+    background-color: var(--inkmode-black);
+    color: var(--inkmode-text-light);
+}
+
+/* ==========================================================================
+   BREADCRUMBS
+   ========================================================================== */
+.woocommerce-breadcrumb {
+    font-size: 0.75rem;
+    color: var(--inkmode-text-muted);
+    padding: 1rem 0;
+    margin-bottom: 1rem;
+}
+
+.woocommerce-breadcrumb a {
+    color: var(--inkmode-text-muted);
+}
+
+.woocommerce-breadcrumb a:hover {
+    color: var(--inkmode-orange);
+}
+
+/* ==========================================================================
+   RELATED PRODUCTS
+   ========================================================================== */
+.related.products h2,
+.upsells.products h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* ==========================================================================
+   SHOP NOTICES
+   ========================================================================== */
+.woocommerce-store-notice {
+    background-color: var(--inkmode-orange);
+    color: var(--inkmode-black);
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   PRODUCT LOOP ENHANCEMENTS
+   ========================================================================== */
+.woocommerce ul.products li.product .onsale {
+    background-color: var(--inkmode-orange);
+    color: var(--inkmode-black);
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.5rem 1rem;
+    border-radius: 0;
+    min-height: auto;
+    min-width: auto;
+    line-height: 1;
+}
+
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 0 0.25rem;
+}
+
+.woocommerce ul.products li.product .price {
+    color: var(--inkmode-text-dark);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   COD NOTICE
+   ========================================================================== */
+.inkmode-cod-notice {
+    background-color: var(--inkmode-light-gray);
+    padding: 1rem;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    color: var(--inkmode-text-muted);
+    border-left: 3px solid var(--inkmode-orange);
+}
+
+/* ==========================================================================
+   FREE SHIPPING PROGRESS
+   ========================================================================== */
+.inkmode-shipping-progress {
+    background-color: var(--inkmode-light-gray);
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.inkmode-shipping-progress-bar {
+    height: 4px;
+    background-color: rgba(0, 0, 0, 0.1);
+    margin: 0.75rem 0;
+    overflow: hidden;
+}
+
+.inkmode-shipping-progress-fill {
+    height: 100%;
+    background-color: var(--inkmode-orange);
+    transition: width 0.3s ease;
+}
+
+.inkmode-shipping-progress-text {
+    font-size: 0.75rem;
+    color: var(--inkmode-text-muted);
+}
+
+.inkmode-shipping-progress-text strong {
+    color: var(--inkmode-orange);
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+   ========================================================================== */
+.screen-reader-text {
+    border: 0;
+    clip: rect(1px, 1px, 1px, 1px);
+    clip-path: inset(50%);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+    word-wrap: normal !important;
+}
+
+/* Focus styles */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--inkmode-orange);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   PRINT STYLES
+   ========================================================================== */
+@media print {
+    .inkmode-header,
+    .inkmode-mobile-nav,
+    .inkmode-footer,
+    .inkmode-wheel-overlay,
+    .inkmode-size-chart-overlay {
+        display: none !important;
+    }
+    
+    body {
+        padding: 0 !important;
+    }
+}
