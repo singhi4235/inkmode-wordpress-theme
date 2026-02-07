@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <rect fill="#F5F5F5" width="400" height="500"/>
+  <rect fill="#E0E0E0" x="100" y="150" width="200" height="200" rx="10"/>
+  <text x="200" y="260" font-family="Inter, sans-serif" font-size="14" fill="#999999" text-anchor="middle">Product Image</text>
+  <text x="200" y="420" font-family="Inter, sans-serif" font-size="12" fill="#F39C12" text-anchor="middle" font-weight="600" letter-spacing="0.1em">INKMODE</text>
+</svg>

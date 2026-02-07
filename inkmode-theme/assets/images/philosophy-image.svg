@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600" width="500" height="600">
+  <rect fill="#000000" width="500" height="600"/>
+  <rect fill="#0B1C2D" x="50" y="50" width="400" height="500"/>
+  <text x="250" y="280" font-family="Inter, sans-serif" font-size="48" fill="#F39C12" text-anchor="middle" font-weight="700">INK</text>
+  <text x="250" y="340" font-family="Inter, sans-serif" font-size="48" fill="#FFFFFF" text-anchor="middle" font-weight="700">MODE</text>
+  <text x="250" y="400" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.2em" opacity="0.7">INK YOUR IDENTITY</text>
+</svg>
