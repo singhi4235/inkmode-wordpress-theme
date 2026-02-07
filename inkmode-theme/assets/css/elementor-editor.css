@@ -1,0 +1,42 @@
+/* Elementor Editor Styles for INKMODE */
+
+.elementor-panel .elementor-element [class*="inkmode"] {
+    border-left: 3px solid #F39C12;
+}
+
+.elementor-panel .elementor-element .icon {
+    color: #F39C12;
+}
+
+/* INKMODE Category Styling */
+.elementor-panel-category[data-category="inkmode"] .elementor-panel-category-title {
+    background: linear-gradient(135deg, #000000, #0B1C2D);
+    color: #FFFFFF;
+}
+
+.elementor-panel-category[data-category="inkmode"] .elementor-element {
+    background-color: #f8f8f8;
+}
+
+/* Widget Preview Styling */
+.elementor-widget-inkmode_hero .elementor-widget-container,
+.elementor-widget-inkmode_products .elementor-widget-container,
+.elementor-widget-inkmode_drops .elementor-widget-container {
+    position: relative;
+}
+
+.elementor-widget-inkmode_hero .elementor-widget-container::before,
+.elementor-widget-inkmode_products .elementor-widget-container::before,
+.elementor-widget-inkmode_drops .elementor-widget-container::before {
+    content: 'INKMODE';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #F39C12;
+    color: #000000;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    z-index: 100;
+}
